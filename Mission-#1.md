@@ -15,7 +15,9 @@ https://wiki.ros.org/noetic/Installation/Ubuntu
 Install dependent ROS packages & turtlebot3 Packages:
 https://emanual.robotis.com/docs/en/platform/turtlebot3/quick-start/
 
-Also, enter this command in the terminal: `sudo apt install ros-noetic-turtlebot3-gazebo`
+Also, enter the below command in the terminal: 
+
+    sudo apt install ros-noetic-turtlebot3-gazebo
 
 ## Gazebo Citadel
 Gazebo Version for ROS1 Noetic:

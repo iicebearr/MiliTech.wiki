@@ -9,7 +9,7 @@ Enable Linux GUI applications [Link](https://learn.microsoft.com/en-us/windows/w
 ## ROS1 Noetic
 Installation of ROS Noetic [Link](https://wiki.ros.org/noetic/Installation/Ubuntu)
 
-Install dependent ROS packages & turtlebot3 Packages [Link](https://emanual.robotis.com/docs/en/platform/turtlebot3/quick-start/)
+Install dependent ROS packages & turtlebot3 Packages (Choose Noetic) [Link](https://emanual.robotis.com/docs/en/platform/turtlebot3/quick-start/)
 
 Also, enter the below command in the terminal: 
 

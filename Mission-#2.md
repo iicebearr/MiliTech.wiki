@@ -3,7 +3,7 @@
 * Move Turtlebot3 in a Circular path.
 * Save the values of each sensor in Excel.
 
-## Topics of Turtlebot3
+## Topics of TurtleBot3
 Reference: [ROBOTIS e-Manual](https://emanual.robotis.com/docs/en/platform/turtlebot3/basic_operation/#topic-monitor-2)
 
 The topics of TurtleBot3 can be checked with `rqt` provided by ROS.

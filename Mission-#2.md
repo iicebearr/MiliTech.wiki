@@ -4,7 +4,60 @@
 * Save the values of each sensor in Excel.
 
 ## Topics of Turtlebot3
-Topic Monitor [Link](https://emanual.robotis.com/docs/en/platform/turtlebot3/basic_operation/#topic-monitor-2)
+Reference: [ROBOTIS e-Manual](https://emanual.robotis.com/docs/en/platform/turtlebot3/basic_operation/#topic-monitor-2)
 
-## Move Turtlebot3
-Teleportation [Link](https://emanual.robotis.com/docs/en/platform/turtlebot3/basic_operation/#teleoperation-2)
+The topics of TurtleBot3 can be checked with `rqt` provided by ROS.
+
+### Launch a Gazebo simulation
+First, a Gazebo simulation should be launched.
+
+There are three TurtleBot3 models: `burger`, `waffle`, and `waffle_pi`. 
+
+There are three simulation environments: `turtlebot3_empty_world`, `turtlebot3_world`, and `turtlebot3_house`.
+
+
+For example a simulation of a TurtleBot3 Burger in a empty world can be launched by:
+
+    export TURTLEBOT3_MODEL=burger
+    roslaunch turtlebot3_gazebo turtlebot3_empty_world.launch
+
+### Display Topic Monitor
+Run the `rqt` with command below in another terminal:
+
+    rqt 
+
+The topic monitor window can be displayed by selecting `plugin`/`Topics`/`Topic Monitor`.
+
+![Screenshot from 2023-06-29 15-59-16](https://github.com/iicebearr/MiliTech/assets/89824265/460e1146-802e-4ddf-aa1c-97dd32e9e725)
+
+To monitor the value of a topic, click the checkbox on the left of each topic.
+
+## Move the TurtleBot
+Reference: [ROBOTIS e-Manual](https://emanual.robotis.com/docs/en/platform/turtlebot3/basic_operation/#teleoperation-2)
+
+In another terminal, launch `turtlebot3_teleop_key`. Specify the model name of the TurtleBot3 used in the simulation; replace 
+`${TB3_MODEL}` with `burger`, `waffle`, or `waffle_pi`:
+ 
+    export TURTLEBOT3_MODEL=${TB3_MODEL}
+    roslaunch turtlebot3_teleop turtlebot3_teleop_key.launch
+
+With `turtlebot3_teleop_key` the TurtleBot can be moved using a keyboard. When it is launched the below instruction will appear:
+
+    Control Your TurtleBot3!
+    ---------------------------
+    Moving around:    
+            w
+       a    s    d
+            x
+
+    w/x : increase/decrease linear velocity (Burger : ~ 0.22, Waffle and Waffle Pi : ~ 0.26)
+    a/d : increase/decrease angular velocity (Burger : ~ 2.84, Waffle and Waffle Pi : ~ 1.82)
+
+    space key, s : force stop
+
+    CTRL-C to quit
+
+The TurtleBot can be moved in a circular path by specifying its linear and angular velocities.
+![Screenshot from 2023-06-29 16-14-21](https://github.com/iicebearr/MiliTech/assets/89824265/6ea52a81-5ab0-458a-876e-1126a1367239)
+
+

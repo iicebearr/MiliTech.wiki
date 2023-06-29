@@ -12,28 +12,28 @@ Install Ubuntu [Link](https://github.com/iicebearr/UbuntuSetup/wiki)
 ### Installation of ROS Noetic
 Reference: [Ubuntu install of ROS Noetic](https://wiki.ros.org/noetic/Installation/Ubuntu)
 
-Set up your computer to accept software from packages.ros.org.
+Set up your computer to accept software from packages.ros.org:
 
     sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
 
-Set up your keys.
+Set up your keys:
 
     sudo apt install curl # if you haven't already installed curl
     curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -
 
-Make sure your Debian package index is up-to-date.
+Make sure your Debian package index is up-to-date:
 
     sudo apt update
 
-Install ROS. (Desktop-Full Install: Everything in Desktop plus 2D/3D simulators and 2D/3D perception packages)
+Install ROS (Desktop-Full Install: Everything in Desktop plus 2D/3D simulators and 2D/3D perception packages):
 
     sudo apt install ros-noetic-desktop-full
 
-Set up the environment. This script should be sourced in every bash terminal you use ROS in.
+Set up the environment. This script should be sourced in every bash terminal you use ROS in:
 
     source /opt/ros/noetic/setup.bash
 
-This can be done automatically by these commands.
+This can be done automatically by these commands:
   
     echo "source /opt/ros/noetic/setup.bash" >> ~/.bashrc
     source ~/.bashrc
@@ -42,7 +42,7 @@ To install dependencies for building ROS packages, run:
 
     sudo apt install python3-rosdep python3-rosinstall python3-rosinstall-generator python3-wstool build-essential
 
-Before you can use many ROS tools, you will need to initialize `rosdep`.
+Before you can use many ROS tools, you will need to initialize `rosdep`:
 
     sudo apt install python3-rosdep
     sudo rosdep init
@@ -51,7 +51,7 @@ Before you can use many ROS tools, you will need to initialize `rosdep`.
 ### Install dependent ROS packages & turtlebot3 Packages
 Reference: [ROBOTIS e-Manual](https://emanual.robotis.com/docs/en/platform/turtlebot3/quick-start/)
 
-Install dependent ROS packages.
+Install dependent ROS packages:
 
     sudo apt-get install ros-noetic-joy ros-noetic-teleop-twist-joy \
     ros-noetic-teleop-twist-keyboard ros-noetic-laser-proc \
@@ -63,7 +63,7 @@ Install dependent ROS packages.
     ros-noetic-gmapping ros-noetic-navigation ros-noetic-interactive-markers
 
 
-Install Turtlebot3 packages.
+Install Turtlebot3 packages:
 
     sudo apt install ros-noetic-dynamixel-sdk
     sudo apt install ros-noetic-turtlebot3-msgs
@@ -71,10 +71,60 @@ Install Turtlebot3 packages.
     sudo apt install ros-noetic-turtlebot3
 
 ## Gazebo Citadel
-The recommended version of Gazebo for ROS Noetic is Citadel according to [this article](https://gazebosim.org/docs/garden/ros_installation#ros-1-noetic)
+### Recommended Gazebo version
+The recommended version of Gazebo for ROS Noetic is Citadel according to [this article](https://gazebosim.org/docs/garden/ros_installation#ros-1-noetic).
 
-Install GZ Citadel [Link](https://gazebosim.org/docs/citadel/install_ubuntu)
+### Installation of Gazebo Citadel
+Reference: [Binary Installation of Gazebo Citadel](https://gazebosim.org/docs/citadel/install_ubuntu)
+
+First, install some necessary tools:
+
+    sudo apt-get update
+    sudo apt-get install lsb-release wget gnupg
+
+Then install Ignition Citadel:
+
+    sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu-stable `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-stable.list'
+    wget http://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
+    sudo apt-get update
+    sudo apt-get install ignition-citadel
 
 ## Turtlebot3 Gazebo Simulation
-Gazebo Simulation [Link](https://emanual.robotis.com/docs/en/platform/turtlebot3/simulation/#gazebo-simulation)
+Reference: [ROBOTIS e-Manual](https://emanual.robotis.com/docs/en/platform/turtlebot3/simulation/#gazebo-simulation)
 
+### Install simulation package
+
+    mkdir /~/catkin_ws/src
+    cd ~/catkin_ws/src/
+    git clone -b noetic-devel https://github.com/ROBOTIS-GIT/turtlebot3_simulations.git
+    cd ~/catkin_ws && catkin_make
+
+### Launch Gazebo simulation
+Three TurtleBot3 models are available:
+![Screenshot from 2023-06-29 15-14-16](https://github.com/iicebearr/MiliTech/assets/89824265/0200dfcf-964a-42a4-bf6f-24715c9be750)
+
+    export TURTLEBOT3_MODEL=burger
+
+![Screenshot from 2023-06-29 15-15-12](https://github.com/iicebearr/MiliTech/assets/89824265/53e1bd18-ddaf-4f03-af14-3dee98387847)
+
+    export TURTLEBOT3_MODEL=waffle
+
+![Screenshot from 2023-06-29 15-16-10](https://github.com/iicebearr/MiliTech/assets/89824265/a9781580-1d11-498b-a0fc-903314ed2366)
+
+    export TURTLEBOT3_MODEL=waffle_pi
+
+Three simulation environments are prepared for TurtleBot3.
+
+1. Empty World
+
+    roslaunch turtlebot3_gazebo turtlebot3_empty_world.launch
+
+2. Turtlebot3 World
+![Screenshot from 2023-06-29 15-11-46](https://github.com/iicebearr/MiliTech/assets/89824265/00a834e5-f918-44d7-a291-d8e2fea1a895)
+
+    roslaunch turtlebot3_gazebo turtlebot3_world.launch
+
+3.Turtlebot3 House
+![Screenshot from 2023-06-29 15-10-13](https://github.com/iicebearr/MiliTech/assets/89824265/381287cf-0f0d-43a9-b9ef-23b6140d3889)
+
+    roslaunch turtlebot3_gazebo turtlebot3_house.launch

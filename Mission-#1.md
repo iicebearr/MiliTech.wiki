@@ -48,7 +48,7 @@ Before you can use many ROS tools, you will need to initialize `rosdep`:
     sudo rosdep init
     rosdep update
 
-### Install dependent ROS packages & turtlebot3 Packages
+### Install Dependent ROS Packages & Turtlebot3 Packages
 Reference: [ROBOTIS e-Manual](https://emanual.robotis.com/docs/en/platform/turtlebot3/quick-start/)
 
 Install dependent ROS packages:
@@ -71,7 +71,7 @@ Install Turtlebot3 packages:
     sudo apt install ros-noetic-turtlebot3
 
 ## Gazebo Citadel
-### Recommended Gazebo version
+### Recommended Gazebo Version
 The recommended version of Gazebo for ROS Noetic is Citadel according to [this article](https://gazebosim.org/docs/garden/ros_installation#ros-1-noetic).
 
 ### Installation of Gazebo Citadel
@@ -99,7 +99,7 @@ Reference: [ROBOTIS e-Manual](https://emanual.robotis.com/docs/en/platform/turtl
     git clone -b noetic-devel https://github.com/ROBOTIS-GIT/turtlebot3_simulations.git
     cd ~/catkin_ws && catkin_make
 
-### TurtleBot3 models
+### TurtleBot3 Models
 Three TurtleBot3 models are available (Burger / Waffle / Waffle Pi):
 ![Screenshot from 2023-06-29 15-14-16](https://github.com/iicebearr/MiliTech/assets/89824265/0200dfcf-964a-42a4-bf6f-24715c9be750)
 
@@ -113,7 +113,7 @@ Three TurtleBot3 models are available (Burger / Waffle / Waffle Pi):
 
     export TURTLEBOT3_MODEL=waffle_pi
 
-### Gazebo simulation environments
+### Gazebo Simulation Environments
 Three simulation environments are prepared for TurtleBot3 (Empty World / Turtlebot3 World / Turtlebot3 House)
 
     roslaunch turtlebot3_gazebo turtlebot3_empty_world.launch
@@ -126,7 +126,7 @@ Three simulation environments are prepared for TurtleBot3 (Empty World / Turtleb
 
     roslaunch turtlebot3_gazebo turtlebot3_house.launch
 
-### Launch Gazebo simulation
+### Launch Gazebo Simulation
 A Gazebo simulation can be launched by first selecting the Turtlebot model and then launching the simulation in one of the three environments. For example:
 
     export TURTLEBOT3_MODEL=burger

@@ -2,7 +2,7 @@
 * Installation of Ubuntu 20.04
 * Installation of ROS1 Noetic
 * Installation of the compatible Gazebo Version for ROS1 Noetic
-* Gazebo Simulation of Turtlebot3 Burger
+* Gazebo Simulation of TurtleBot3 Burger
 
 ## Ubuntu 20.04
 Install Ubuntu [Link](https://github.com/iicebearr/UbuntuSetup/wiki)
@@ -48,7 +48,7 @@ Before you can use many ROS tools, you will need to initialize `rosdep`:
     sudo rosdep init
     rosdep update
 
-### Install Dependent ROS Packages & Turtlebot3 Packages
+### Install Dependent ROS Packages & TurtleBot3 Packages
 Reference: [ROBOTIS e-Manual](https://emanual.robotis.com/docs/en/platform/turtlebot3/quick-start/)
 
 Install dependent ROS packages:
@@ -63,7 +63,7 @@ Install dependent ROS packages:
     ros-noetic-gmapping ros-noetic-navigation ros-noetic-interactive-markers
 
 
-Install Turtlebot3 packages:
+Install TurtleBot3 packages:
 
     sudo apt install ros-noetic-dynamixel-sdk
     sudo apt install ros-noetic-turtlebot3-msgs
@@ -89,7 +89,7 @@ Then install Ignition Citadel:
     sudo apt-get update
     sudo apt-get install ignition-citadel
 
-## Turtlebot3 Gazebo Simulation
+## TurtleBot3 Gazebo Simulation
 Reference: [ROBOTIS e-Manual](https://emanual.robotis.com/docs/en/platform/turtlebot3/simulation/#gazebo-simulation)
 
 ### Install Simulation Package

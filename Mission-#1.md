@@ -100,7 +100,7 @@ Reference: [ROBOTIS e-Manual](https://emanual.robotis.com/docs/en/platform/turtl
     cd ~/catkin_ws && catkin_make
 
 ### Launch Gazebo simulation
-Three TurtleBot3 models are available:
+Three TurtleBot3 models are available (Burger / Waffle / Waffle Pi):
 ![Screenshot from 2023-06-29 15-14-16](https://github.com/iicebearr/MiliTech/assets/89824265/0200dfcf-964a-42a4-bf6f-24715c9be750)
 
     export TURTLEBOT3_MODEL=burger
@@ -113,18 +113,14 @@ Three TurtleBot3 models are available:
 
     export TURTLEBOT3_MODEL=waffle_pi
 
-Three simulation environments are prepared for TurtleBot3.
-
-1. Empty World
+Three simulation environments are prepared for TurtleBot3 (Empty World / Turtlebot3 World / Turtlebot3 House)
 
     roslaunch turtlebot3_gazebo turtlebot3_empty_world.launch
 
-2. Turtlebot3 World
 ![Screenshot from 2023-06-29 15-11-46](https://github.com/iicebearr/MiliTech/assets/89824265/00a834e5-f918-44d7-a291-d8e2fea1a895)
 
     roslaunch turtlebot3_gazebo turtlebot3_world.launch
 
-3.Turtlebot3 House
 ![Screenshot from 2023-06-29 15-10-13](https://github.com/iicebearr/MiliTech/assets/89824265/381287cf-0f0d-43a9-b9ef-23b6140d3889)
 
     roslaunch turtlebot3_gazebo turtlebot3_house.launch

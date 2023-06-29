@@ -5,7 +5,7 @@
 * Gazebo Simulation of TurtleBot3 Burger
 
 ## Ubuntu 20.04
-Install Ubuntu [Link](https://github.com/iicebearr/UbuntuSetup/wiki)
+[Install Ubuntu on a external SSD](https://github.com/iicebearr/UbuntuSetup/wiki)
 ![Screenshot from 2023-06-29 14-21-55](https://github.com/iicebearr/MiliTech/assets/89824265/89bf0184-4533-4fc7-b46f-2b5ec07d4132)
 
 ## ROS1 Noetic

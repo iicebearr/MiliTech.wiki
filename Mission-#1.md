@@ -1,10 +1,8 @@
 # Task
 * Gazebo Simulation of Turtlebot3 Burger
 
-## Ubuntu 20.04 (WSL2)
-Install Ubuntu on WSL2 [Link](https://ubuntu.com/tutorials/install-ubuntu-on-wsl2-on-windows-11-with-gui-support#1-overview)
-
-Enable Linux GUI applications [Link](https://learn.microsoft.com/en-us/windows/wsl/tutorials/gui-apps)
+## Ubuntu 20.04
+Install Ubuntu[Link](https://github.com/iicebearr/UbuntuSetup/wiki)
 
 ## ROS1 Noetic
 Installation of ROS Noetic [Link](https://wiki.ros.org/noetic/Installation/Ubuntu)

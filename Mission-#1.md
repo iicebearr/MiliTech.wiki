@@ -92,7 +92,7 @@ Then install Ignition Citadel:
 ## Turtlebot3 Gazebo Simulation
 Reference: [ROBOTIS e-Manual](https://emanual.robotis.com/docs/en/platform/turtlebot3/simulation/#gazebo-simulation)
 
-### Install simulation package
+### Install Simulation Package
 
     mkdir /~/catkin_ws/src
     cd ~/catkin_ws/src/

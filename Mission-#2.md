@@ -15,6 +15,7 @@ There are three TurtleBot3 models: `burger`, `waffle`, and `waffle_pi`.
 
 There are three simulation environments: `turtlebot3_empty_world`, `turtlebot3_world`, and `turtlebot3_house`.
 
+![249688062-0200dfcf-964a-42a4-bf6f-24715c9be750](https://github.com/iicebearr/MiliTech/assets/89824265/8bb87b2d-9a4e-41fb-b140-9b60afdf49fc)
 
 For example a simulation of a TurtleBot3 Burger in a empty world can be launched by:
 

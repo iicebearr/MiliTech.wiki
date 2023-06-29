@@ -1,4 +1,7 @@
-# Task
+# Tasks
+* Installation of Ubuntu 20.04
+* Installation of ROS1 Noetic
+* Installation of the compatible Gazebo Version for ROS1 Noetic
 * Gazebo Simulation of Turtlebot3 Burger
 
 ## Ubuntu 20.04
@@ -51,13 +54,14 @@ Reference: [ROBOTIS e-Manual](https://emanual.robotis.com/docs/en/platform/turtl
 Install dependent ROS packages.
 
     sudo apt-get install ros-noetic-joy ros-noetic-teleop-twist-joy \
-  ros-noetic-teleop-twist-keyboard ros-noetic-laser-proc \
-  ros-noetic-rgbd-launch ros-noetic-rosserial-arduino \
-  ros-noetic-rosserial-python ros-noetic-rosserial-client \
-  ros-noetic-rosserial-msgs ros-noetic-amcl ros-noetic-map-server \
-  ros-noetic-move-base ros-noetic-urdf ros-noetic-xacro \
-  ros-noetic-compressed-image-transport ros-noetic-rqt* ros-noetic-rviz \
-  ros-noetic-gmapping ros-noetic-navigation ros-noetic-interactive-markers
+    ros-noetic-teleop-twist-keyboard ros-noetic-laser-proc \
+    ros-noetic-rgbd-launch ros-noetic-rosserial-arduino \
+    ros-noetic-rosserial-python ros-noetic-rosserial-client \
+    ros-noetic-rosserial-msgs ros-noetic-amcl ros-noetic-map-server \
+    ros-noetic-move-base ros-noetic-urdf ros-noetic-xacro \
+    ros-noetic-compressed-image-transport ros-noetic-rqt* ros-noetic-rviz \
+    ros-noetic-gmapping ros-noetic-navigation ros-noetic-interactive-markers
+
 
 Install Turtlebot3 packages.
 
@@ -67,7 +71,7 @@ Install Turtlebot3 packages.
     sudo apt install ros-noetic-turtlebot3
 
 ## Gazebo Citadel
-Gazebo Version for ROS1 Noetic [Link](https://gazebosim.org/docs/garden/ros_installation#ros-1-noetic)
+The recommended version of Gazebo for ROS Noetic is Citadel according to [this article](https://gazebosim.org/docs/garden/ros_installation#ros-1-noetic)
 
 Install GZ Citadel [Link](https://gazebosim.org/docs/citadel/install_ubuntu)
 

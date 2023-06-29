@@ -99,7 +99,7 @@ Reference: [ROBOTIS e-Manual](https://emanual.robotis.com/docs/en/platform/turtl
     git clone -b noetic-devel https://github.com/ROBOTIS-GIT/turtlebot3_simulations.git
     cd ~/catkin_ws && catkin_make
 
-### Launch Gazebo simulation
+### TurtleBot3 models
 Three TurtleBot3 models are available (Burger / Waffle / Waffle Pi):
 ![Screenshot from 2023-06-29 15-14-16](https://github.com/iicebearr/MiliTech/assets/89824265/0200dfcf-964a-42a4-bf6f-24715c9be750)
 
@@ -113,6 +113,7 @@ Three TurtleBot3 models are available (Burger / Waffle / Waffle Pi):
 
     export TURTLEBOT3_MODEL=waffle_pi
 
+### Gazebo simulation environments
 Three simulation environments are prepared for TurtleBot3 (Empty World / Turtlebot3 World / Turtlebot3 House)
 
     roslaunch turtlebot3_gazebo turtlebot3_empty_world.launch
@@ -124,3 +125,9 @@ Three simulation environments are prepared for TurtleBot3 (Empty World / Turtleb
 ![Screenshot from 2023-06-29 15-10-13](https://github.com/iicebearr/MiliTech/assets/89824265/381287cf-0f0d-43a9-b9ef-23b6140d3889)
 
     roslaunch turtlebot3_gazebo turtlebot3_house.launch
+
+### Launch Gazebo simulation
+A Gazebo simulation can be launched by first selecting the Turtlebot model and then launching the simulation in one of the three environments. For example:
+
+    export TURTLEBOT3_MODEL=burger
+    roslaunch turtlebot3_gazebo turtlebot3_empty_world.launch

@@ -94,7 +94,7 @@ Reference: [ROBOTIS e-Manual](https://emanual.robotis.com/docs/en/platform/turtl
 
 ### Install Simulation Package
 
-    mkdir /~/catkin_ws/src
+    mkdir -p ~/catkin_ws/src
     cd ~/catkin_ws/src/
     git clone -b noetic-devel https://github.com/ROBOTIS-GIT/turtlebot3_simulations.git
     cd ~/catkin_ws && catkin_make

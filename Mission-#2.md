@@ -63,8 +63,6 @@ With `turtlebot3_teleop_key` the TurtleBot can be moved using a keyboard. When i
 The TurtleBot can be moved in a circular path by specifying its linear and angular velocities.
 
 ## Export Topic Values into csv
-![Screenshot from 2023-07-02 22-35-11](https://github.com/iicebearr/MiliTech/assets/89824265/1e043d2e-3a81-4f4b-af6f-cff8feff5154)
-
-
+![Screenshot from 2023-07-02 22-39-12](https://github.com/iicebearr/MiliTech/assets/89824265/fe89b5f1-8fff-4e42-b77e-59db711e410c)
 
 

@@ -36,6 +36,10 @@ To monitor the value of a topic, click the checkbox on the left of each topic.
 ## Move the TurtleBot
 Reference: [ROBOTIS e-Manual](https://emanual.robotis.com/docs/en/platform/turtlebot3/basic_operation/#teleoperation-2)
 
+There are two different ways to move the TurtleBot.
+1. Use the provided package `turtlebot3_teleop`
+2. Publishes data on to the topic `cmd_vel`
+
 In another terminal, launch `turtlebot3_teleop_key`. Specify the model name of the TurtleBot3 used in the simulation; replace 
 `${TB3_MODEL}` with `burger`, `waffle`, or `waffle_pi`:
  

@@ -79,7 +79,7 @@ The message publisher can be displayed by selecting `plugin`/`Topics`/`Message P
 ## Save Sensor Values into a CSV File
 I created a node that saves it as a CSV file when the node is ended.
 
-Here is the code that I used to save the `stamp`, `angular_velocity` and `linear_acceleration` in the `imu` topic.
+Here is the code that I used to save the `header/stamp`, `angular_velocity` and `linear_acceleration` in the `imu` topic.
 
     Todo
 

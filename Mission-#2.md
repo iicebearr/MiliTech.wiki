@@ -1,7 +1,7 @@
 # Tasks
 * Check topics of TurtleBot3.
 * Move Turtlebot3 in a Circular path.
-* Save the values of each sensor in Excel.
+* Save the values of each sensor as a CSV file.
 
 ## Topics of TurtleBot3
 Reference: [ROBOTIS e-Manual](https://emanual.robotis.com/docs/en/platform/turtlebot3/basic_operation/#topic-monitor-2)
@@ -62,7 +62,9 @@ With `turtlebot3_teleop_key` the TurtleBot can be moved using a keyboard. When i
 
 The TurtleBot can be moved in a circular path by specifying its linear and angular velocities.
 
-## Export Topic Values into csv
+## Save Sensor Values into a CSV File
+I created a node that temporarily saves the sensor values and saves it as a CSV file when the node is ended.
+
 ![Screenshot from 2023-07-02 22-39-12](https://github.com/iicebearr/MiliTech/assets/89824265/fe89b5f1-8fff-4e42-b77e-59db711e410c)
 
 

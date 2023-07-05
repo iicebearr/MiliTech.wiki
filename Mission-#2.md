@@ -72,7 +72,8 @@ The TurtleBot can be moved in a circular path by specifying its linear and angul
 
 
 ## Save Sensor Values into a CSV File
-I created a node that temporarily saves the sensor values and saves it as a CSV file when the node is ended.
+I created a node that temporarily saves the sensor values and saves it as a CSV file when the node is ended.\
+
 Here is the code that I used to save the `angular_velocity` and `linear_acceleration` in the `imu` topic.
 
     Todo

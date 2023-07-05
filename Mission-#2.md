@@ -77,11 +77,15 @@ The message publisher can be displayed by selecting `plugin`/`Topics`/`Message P
 
 
 ## Save Sensor Values into a CSV File
-I created a node that temporarily saves the sensor values and saves it as a CSV file when the node is ended.
+I created a node that saves it as a CSV file when the node is ended.
 
 Here is the code that I used to save the `angular_velocity` and `linear_acceleration` in the `imu` topic.
 
     Todo
+
+The sensor values are temporarily saved in a list.
+
+The dictionary is converted into a pandas dataframe and saved as a CSV file using the `to_csv()` method.
 
 ![Screenshot from 2023-07-02 22-39-12](https://github.com/iicebearr/MiliTech/assets/89824265/fe89b5f1-8fff-4e42-b77e-59db711e410c)
 

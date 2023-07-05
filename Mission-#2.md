@@ -37,9 +37,10 @@ To monitor the value of a topic, click the checkbox on the left of each topic.
 Reference: [ROBOTIS e-Manual](https://emanual.robotis.com/docs/en/platform/turtlebot3/basic_operation/#teleoperation-2)
 
 There are two different ways to move the TurtleBot.
-1. Use the provided package `turtlebot3_teleop`
-2. Publishes data on to the topic `cmd_vel`
+1. Use the provided package `turtlebot3_teleop`.
+2. Publish data onto the topic `cmd_vel`.
 
+### Using `turtlebot3_teleop`
 In another terminal, launch `turtlebot3_teleop_key`. Specify the model name of the TurtleBot3 used in the simulation; replace 
 `${TB3_MODEL}` with `burger`, `waffle`, or `waffle_pi`:
  
@@ -66,9 +67,13 @@ With `turtlebot3_teleop_key` the TurtleBot can be moved using a keyboard. When i
 
 The TurtleBot can be moved in a circular path by specifying its linear and angular velocities.
 
+### Publish Data onto `cmd_vel`
+
+
+
 ## Save Sensor Values into a CSV File
 I created a node that temporarily saves the sensor values and saves it as a CSV file when the node is ended.
-Here is the code that I used to save the `angular_velocity` and `linear_acceleration` in the `Imu` topic.
+Here is the code that I used to save the `angular_velocity` and `linear_acceleration` in the `imu` topic.
 
     Todo
 

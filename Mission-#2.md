@@ -67,7 +67,7 @@ With `turtlebot3_teleop_key` the TurtleBot can be moved using a keyboard. When i
 
 The TurtleBot can be moved in a circular path by specifying its linear and angular velocities.
 
-### Publish Data onto `cmd_vel`
+### Publishing Data onto `cmd_vel`
 Data can be published onto the topic `cmd_vel` using the message publisher, `rqt_publisher`.
 Run the `rqt` with command below in another terminal:
 

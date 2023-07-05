@@ -83,9 +83,7 @@ Here is the code that I used to save the `stamp`, `angular_velocity` and `linear
 
     Todo
 
-The sensor values are temporarily saved in a list.
-
-The dictionary is converted into a pandas dataframe and saved as a CSV file using the `to_csv()` method.
+The sensor values are temporarily saved in a list while the node is alive. When the node is ended, the dictionary is converted into a pandas dataframe and saved as a CSV file using the `to_csv()` method.
 
 ![Screenshot from 2023-07-02 22-39-12](https://github.com/iicebearr/MiliTech/assets/89824265/fe89b5f1-8fff-4e42-b77e-59db711e410c)
 

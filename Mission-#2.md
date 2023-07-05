@@ -68,11 +68,16 @@ With `turtlebot3_teleop_key` the TurtleBot can be moved using a keyboard. When i
 The TurtleBot can be moved in a circular path by specifying its linear and angular velocities.
 
 ### Publish Data onto `cmd_vel`
+Data can be published onto the topic `cmd_vel` using the message publisher, `rqt_publisher`.
+Run the `rqt` with command below in another terminal:
 
+    rqt 
+
+The message publisher can be displayed by selecting `plugin`/`Topics`/`Message Publisher`.
 
 
 ## Save Sensor Values into a CSV File
-I created a node that temporarily saves the sensor values and saves it as a CSV file when the node is ended.\
+I created a node that temporarily saves the sensor values and saves it as a CSV file when the node is ended.
 
 Here is the code that I used to save the `angular_velocity` and `linear_acceleration` in the `imu` topic.
 

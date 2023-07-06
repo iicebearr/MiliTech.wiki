@@ -4,6 +4,7 @@
 * Save the values of each sensor as a CSV file.
 
 ## 1. Topics of TurtleBot3
+Background: [Understanding ROS Topics](https://wiki.ros.org/ROS/Tutorials/UnderstandingTopics)
 Reference: [ROBOTIS e-Manual](https://emanual.robotis.com/docs/en/platform/turtlebot3/basic_operation/#topic-monitor-2)
 
 The topics of TurtleBot3 can be checked with `rqt` provided by ROS.
@@ -17,13 +18,13 @@ There are three simulation environments: `turtlebot3_empty_world`, `turtlebot3_w
 
 ![249688062-0200dfcf-964a-42a4-bf6f-24715c9be750](https://github.com/iicebearr/MiliTech/assets/89824265/8bb87b2d-9a4e-41fb-b140-9b60afdf49fc)
 
-For example a simulation of a TurtleBot3 Burger in a empty world can be launched by:
+For example, a simulation of a TurtleBot3 Burger in an empty world can be launched by:
 
     export TURTLEBOT3_MODEL=burger
     roslaunch turtlebot3_gazebo turtlebot3_empty_world.launch
 
 ### 1.2 Display Topic Monitor
-Run the `rqt` with command below in another terminal:
+Run the `rqt` with the command below in another terminal:
 
     rqt 
 
@@ -69,7 +70,7 @@ The TurtleBot can be moved in a circular path by specifying its linear and angul
 
 ### 2.2 Publishing Data onto `cmd_vel`
 Data can be published onto the topic `cmd_vel` using the message publisher, `rqt_publisher`.
-Run the `rqt` with command below in another terminal:
+Run the `rqt` with the command below in another terminal:
 
     rqt 
 
@@ -77,10 +78,38 @@ The message publisher can be displayed by selecting `plugin`/`Topics`/`Message P
 
 
 ## 3. Save Sensor Values into a CSV File
-I created a node that saves the sensor vlaues as a CSV file when the node is shutdown.
 
-### 3.1 The Code
-Here is the code that I used to save the `header/stamp`, `angular_velocity` and `linear_acceleration` in the `imu` topic. The IMU values are temporarily saved while the node, `imu_listener` is alive. When the node is shutdown, the dictionary is converted into a `pandas.DataFrame` and saved as a CSV file, _imu.csv_.
+I created a node that saves the sensor values as a CSV file when the node is shut down.
+
+### 3.1 Create and Build a New Package
+
+Background:
+[Creating a ROS Package](https://wiki.ros.org/ROS/Tutorials/CreatingPackage)
+[Building a ROS Package](https://wiki.ros.org/ROS/Tutorials/BuildingPackages)
+
+To create a package `save_sensor_values`, run the following command:
+  
+    cd ~/catkin_ws/src
+    catkin_create_pkg save_sensor_values rospy std_msgs sensor_msgs geometry_msgs
+
+Now you need to build the packages in the catkin workspace:
+
+    cd ~/catkin_ws
+    catkin_make
+
+### 3.2 The Code
+Background:
+[Understanding ROS Nodes](https://wiki.ros.org/ROS/Tutorials/UnderstandingNodes)
+[Writing a Simple Publisher and Subscriber (Python)](https://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber%28python%29)
+[Examining the Simple Publisher and Subscriber](https://wiki.ros.org/ROS/Tutorials/ExaminingPublisherSubscriber)
+
+First, create a 'scripts' directory to store the Python scripts:
+
+    roscd save_sensor_values
+    mkdir scripts
+    cd scripts
+
+Here is the code, `save_imu_values.py` that I used to save the `header/stamp`, `angular_velocity`, and `linear_acceleration` in the `imu` topic. The IMU values are temporarily saved while the node, `imu_listener` is alive. When the node is shut down, the dictionary is converted into a `pandas.DataFrame` and saved as a CSV file, _imu.csv_.
 
     #!/usr/bin/env python3
 
@@ -138,7 +167,17 @@ Here is the code that I used to save the `header/stamp`, `angular_velocity` and 
         df = pd.DataFrame(imu_data)
         df.to_csv('~/imu.csv ', index=False)
 
-### 3.2 The Code Explained
+In the 'scripts' directory, create `save_imu_values.py` using the above code and make it executable.
+
+     chmod +x save_imu_values.py
+
+Add the following to your CMakeLists.txt. This makes sure the python script gets installed properly, and uses the right python interpreter.
+
+    catkin_install_python(PROGRAMS scripts/save_imu_values.py
+      DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+    )
+
+### 3.3 The Code Explained
 
     #!/usr/bin/env python3
 
@@ -191,7 +230,7 @@ It is the dictionary containing the lists that will temporarily save the sensor 
         imu_data['linear_acceleration/y'].append(data.linear_acceleration.y)
         imu_data['linear_acceleration/z'].append(data.linear_acceleration.z)
 
-`imu_callback(data)` saves the sensor values in the list mentioned above. It also calls `rospy.loginfo(str)`, which performs triple-duty: the messages get printed to screen, it gets written to the node's log file, and it gets written to `rosout.rosout`. 
+`imu_callback(data)` saves the sensor values in the list mentioned above. It also calls `rospy.loginfo(str)`, which performs triple-duty: the messages get printed to the screen, it gets written to the node's log file, and it gets written to `rosout.rosout`. 
 
     def imu_listener():
         rospy.init_node('imu_listener', anonymous=True)
@@ -205,9 +244,15 @@ The node `imu_listener` is created and `imu_callback` is invoked. The spin() cod
         df = pd.DataFrame(imu_data)
         df.to_csv('~/imu.csv ', index=False)
 
-When the node is shutdown, The dictionary that contains sensor values are converted into a `pandas.DataFrame` and saved as a CSV file, _imu.csv_. using the `to_csv()` method.
+When the node is shut down, The dictionary that contains sensor values are converted into a `pandas.DataFrame` and saved as a CSV file, _imu.csv_. using the `to_csv()` method.
 
-### 3.3 Result
+### 3.4 Result
+
+First, run the Gazebo simulation and run the above script using the following command:
+
+    rosrun save_sensor_values save_imu_values.py
+
+When you shut down the node using **Ctrl-C** the sensor values will be saved in _imu.csv_ in your home directory.
 
 ![Screenshot from 2023-07-02 22-39-12](https://github.com/iicebearr/MiliTech/assets/89824265/fe89b5f1-8fff-4e42-b77e-59db711e410c)
 

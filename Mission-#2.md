@@ -3,12 +3,12 @@
 * Move Turtlebot3 in a Circular path.
 * Save the values of each sensor as a CSV file.
 
-## Topics of TurtleBot3
+## 1. Topics of TurtleBot3
 Reference: [ROBOTIS e-Manual](https://emanual.robotis.com/docs/en/platform/turtlebot3/basic_operation/#topic-monitor-2)
 
 The topics of TurtleBot3 can be checked with `rqt` provided by ROS.
 
-### Launch a Gazebo simulation
+### 1.1 Launch a Gazebo simulation
 First, a Gazebo simulation should be launched.
 
 There are three TurtleBot3 models: `burger`, `waffle`, and `waffle_pi`. 
@@ -22,7 +22,7 @@ For example a simulation of a TurtleBot3 Burger in a empty world can be launched
     export TURTLEBOT3_MODEL=burger
     roslaunch turtlebot3_gazebo turtlebot3_empty_world.launch
 
-### Display Topic Monitor
+### 1.2 Display Topic Monitor
 Run the `rqt` with command below in another terminal:
 
     rqt 
@@ -33,14 +33,14 @@ The topic monitor window can be displayed by selecting `plugin`/`Topics`/`Topic 
 
 To monitor the value of a topic, click the checkbox on the left of each topic.
 
-## Move the TurtleBot
+## 2. Move the TurtleBot
 Reference: [ROBOTIS e-Manual](https://emanual.robotis.com/docs/en/platform/turtlebot3/basic_operation/#teleoperation-2)
 
 There are two different ways to move the TurtleBot.
 1. Use the provided package `turtlebot3_teleop`.
 2. Publish data onto the topic `cmd_vel`.
 
-### Using `turtlebot3_teleop`
+### 2.1 Using `turtlebot3_teleop`
 In another terminal, launch `turtlebot3_teleop_key`. Specify the model name of the TurtleBot3 used in the simulation; replace 
 `${TB3_MODEL}` with `burger`, `waffle`, or `waffle_pi`:
  
@@ -67,7 +67,7 @@ With `turtlebot3_teleop_key` the TurtleBot can be moved using a keyboard. When i
 
 The TurtleBot can be moved in a circular path by specifying its linear and angular velocities.
 
-### Publishing Data onto `cmd_vel`
+### 2.2 Publishing Data onto `cmd_vel`
 Data can be published onto the topic `cmd_vel` using the message publisher, `rqt_publisher`.
 Run the `rqt` with command below in another terminal:
 
@@ -76,10 +76,10 @@ Run the `rqt` with command below in another terminal:
 The message publisher can be displayed by selecting `plugin`/`Topics`/`Message Publisher`.
 
 
-## Save Sensor Values into a CSV File
+## 3. Save Sensor Values into a CSV File
 I created a node that saves it as a CSV file when the node is shutdown.
 
-### The Code
+### 3.1 The Code
 Here is the code that I used to save the `header/stamp`, `angular_velocity` and `linear_acceleration` in the `imu` topic. The IMU values are temporarily saved while the node, `imu_listener` is alive. When the node is shutdown, the dictionary is converted into a `pandas.DataFrame` and saved as a CSV file, _imu.csv_.
 
     #!/usr/bin/env python3
@@ -138,7 +138,7 @@ Here is the code that I used to save the `header/stamp`, `angular_velocity` and 
         df = pd.DataFrame(imu_data)
         df.to_csv('~/imu.csv ', index=False)
 
-### The Code Explained
+### 3.2 The Code Explained
 
     #!/usr/bin/env python3
 
@@ -207,7 +207,7 @@ The node `imu_listener` is created and `imu_callback` is invoked. The spin() cod
 
 When the node is shutdown, The dictionary that contains sensor values are converted into a `pandas.DataFrame` and saved as a CSV file, _imu.csv_. using the `to_csv()` method.
 
-### Result
+### 3.3 Result
 
 ![Screenshot from 2023-07-02 22-39-12](https://github.com/iicebearr/MiliTech/assets/89824265/fe89b5f1-8fff-4e42-b77e-59db711e410c)
 

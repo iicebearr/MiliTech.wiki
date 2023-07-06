@@ -77,7 +77,7 @@ The message publisher can be displayed by selecting `plugin`/`Topics`/`Message P
 
 
 ## 3. Save Sensor Values into a CSV File
-I created a node that saves it as a CSV file when the node is shutdown.
+I created a node that saves the sensor vlaues as a CSV file when the node is shutdown.
 
 ### 3.1 The Code
 Here is the code that I used to save the `header/stamp`, `angular_velocity` and `linear_acceleration` in the `imu` topic. The IMU values are temporarily saved while the node, `imu_listener` is alive. When the node is shutdown, the dictionary is converted into a `pandas.DataFrame` and saved as a CSV file, _imu.csv_.

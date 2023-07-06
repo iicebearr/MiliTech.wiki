@@ -85,8 +85,8 @@ I created a node that saves the sensor values as a CSV file when the node is shu
 ### 3.1 Create and Build a New Package
 
 Background:
-[Creating a ROS Package](https://wiki.ros.org/ROS/Tutorials/CreatingPackage)
-[Building a ROS Package](https://wiki.ros.org/ROS/Tutorials/BuildingPackages)
+* [Creating a ROS Package](https://wiki.ros.org/ROS/Tutorials/CreatingPackage)
+* [Building a ROS Package](https://wiki.ros.org/ROS/Tutorials/BuildingPackages)
 
 To create a package `save_sensor_values`, run the following command:
   
@@ -100,12 +100,9 @@ Now you need to build the packages in the catkin workspace:
 
 ### 3.2 The Code
 Background:
-
-[Understanding ROS Nodes](https://wiki.ros.org/ROS/Tutorials/UnderstandingNodes)
-
-[Writing a Simple Publisher and Subscriber (Python)](https://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber%28python%29)
-
-[Examining the Simple Publisher and Subscriber](https://wiki.ros.org/ROS/Tutorials/ExaminingPublisherSubscriber)
+* [Understanding ROS Nodes](https://wiki.ros.org/ROS/Tutorials/UnderstandingNodes)
+* [Writing a Simple Publisher and Subscriber (Python)](https://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber%28python%29)
+* [Examining the Simple Publisher and Subscriber](https://wiki.ros.org/ROS/Tutorials/ExaminingPublisherSubscriber)
 
 First, create a `scripts` directory to store the Python scripts:
 

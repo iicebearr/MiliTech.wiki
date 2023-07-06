@@ -103,7 +103,7 @@ Background:
 [Writing a Simple Publisher and Subscriber (Python)](https://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber%28python%29)
 [Examining the Simple Publisher and Subscriber](https://wiki.ros.org/ROS/Tutorials/ExaminingPublisherSubscriber)
 
-First, create a 'scripts' directory to store the Python scripts:
+First, create a `scripts` directory to store the Python scripts:
 
     roscd save_sensor_values
     mkdir scripts

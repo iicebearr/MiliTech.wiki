@@ -230,7 +230,7 @@ It is the dictionary containing the lists that will temporarily save the sensor 
         imu_data['linear_acceleration/y'].append(data.linear_acceleration.y)
         imu_data['linear_acceleration/z'].append(data.linear_acceleration.z)
 
-`imu_callback(data)` saves the sensor values in the list mentioned above. It also calls `rospy.loginfo(str)`, which performs triple-duty: the messages get printed to the screen, it gets written to the node's log file, and it gets written to `rosout.rosout`. 
+`imu_callback(data)` saves the sensor values in the list mentioned above. It also calls `rospy.loginfo(str)`, which performs triple-duty: the messages get printed to the screen, it gets written to the node's log file, and it gets written to `rosout.rosout`. `rospy.loginfo(str)` is not necessary in saving the values; it is simply used to show the user that the script is working properly.
 
     def imu_listener():
         rospy.init_node('imu_listener', anonymous=True)

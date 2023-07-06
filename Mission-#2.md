@@ -5,6 +5,7 @@
 
 ## 1. Topics of TurtleBot3
 Background: [Understanding ROS Topics](https://wiki.ros.org/ROS/Tutorials/UnderstandingTopics)
+
 Reference: [ROBOTIS e-Manual](https://emanual.robotis.com/docs/en/platform/turtlebot3/basic_operation/#topic-monitor-2)
 
 The topics of TurtleBot3 can be checked with `rqt` provided by ROS.

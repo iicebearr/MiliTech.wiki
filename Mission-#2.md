@@ -156,7 +156,7 @@ You must import `rospy` if you are writing a ROS node. The `sensor_msgs.msg impo
     import numpy as np
     import pandas as pd
 
-The `pandas import` is to use `pandas.DataFrame` and save the sensor values as a CSV file.
+The `pandas import` is to use `pandas.DataFrame` and save the sensor values as a CSV file. The `numpy import` is not necessary in this code.
 
     imu_data = {
         'stamp/secs':[],

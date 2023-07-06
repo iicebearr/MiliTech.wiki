@@ -244,7 +244,7 @@ The node `imu_listener` is created and `imu_callback` is invoked. The spin() cod
         df = pd.DataFrame(imu_data)
         df.to_csv('~/imu.csv ', index=False)
 
-When the node is shut down, The dictionary that contains sensor values are converted into a `pandas.DataFrame` and saved as a CSV file, _imu.csv_. using the `to_csv()` method.
+When the node is shut down, The dictionary that contains sensor values are converted into a `pandas.DataFrame` and saved as a CSV file, _imu.csv_ using the `to_csv()` method.
 
 ### 3.4 Result
 

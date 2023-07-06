@@ -237,7 +237,7 @@ It is the dictionary containing the lists that will temporarily save the sensor 
         rospy.Subscriber('imu', Imu, imu_callback)
         rospy.spin()
 
-The node `imu_listener` is created and `imu_callback` is invoked. The spin() code simply sleeps until the is_shutdown() flag is True.
+The node `imu_listener` is created and `imu_callback` is invoked. The `spin()` code simply sleeps until the `is_shutdown() flag` is `True`.
 
     if __name__ == '__main__':
         imu_listener()

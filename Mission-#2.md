@@ -100,7 +100,12 @@ Now you need to build the packages in the catkin workspace:
 
 ### 3.2 The Code
 Background:
-[Understanding ROS Nodes](https://wiki.ros.org/ROS/Tutorials/UnderstandingNodes) / [Writing a Simple Publisher and Subscriber (Python)](https://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber%28python%29) / [Examining the Simple Publisher and Subscriber](https://wiki.ros.org/ROS/Tutorials/ExaminingPublisherSubscriber)
+
+[Understanding ROS Nodes](https://wiki.ros.org/ROS/Tutorials/UnderstandingNodes)
+
+[Writing a Simple Publisher and Subscriber (Python)](https://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber%28python%29)
+
+[Examining the Simple Publisher and Subscriber](https://wiki.ros.org/ROS/Tutorials/ExaminingPublisherSubscriber)
 
 First, create a `scripts` directory to store the Python scripts:
 

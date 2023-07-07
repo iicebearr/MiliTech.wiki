@@ -29,7 +29,7 @@ Run the `rqt` with the command below in another terminal:
 
     rqt 
 
-The topic monitor window can be displayed by selecting `plugin`/`Topics`/`Topic Monitor`.
+The topic monitor window can be displayed by selecting `Plugins`/`Topics`/`Topic Monitor`.
 
 ![Screenshot from 2023-06-29 15-59-16](https://github.com/iicebearr/MiliTech/assets/89824265/460e1146-802e-4ddf-aa1c-97dd32e9e725)
 

@@ -80,7 +80,7 @@ The message publisher can be displayed by selecting `plugin`/`Topics`/`Message P
 
 ## 3. Save Sensor Values into a CSV File
 
-I created a node that saves the sensor values as a CSV file when the node is shut down.
+I created a Node that saves the sensor values as a CSV file when the Node is shut down.
 
 ### 3.1 Create and Build a New Package
 
@@ -110,7 +110,7 @@ First, create a `scripts` directory to store the Python scripts:
     mkdir scripts
     cd scripts
 
-Here is the code, `save_imu_values.py` that I used to save the `header/stamp`, `angular_velocity`, and `linear_acceleration` in the `imu` topic. The IMU values are temporarily saved while the node, `imu_listener` is alive. When the node is shut down, the dictionary is converted into a `pandas.DataFrame` and saved as a CSV file, _imu.csv_.
+Here is the code, `save_imu_values.py` that I used to save the `header/stamp`, `angular_velocity`, and `linear_acceleration` in the `imu` topic. The IMU values are temporarily saved while the Node, `imu_listener` is alive. When the Node is shut down, the dictionary is converted into a `pandas.DataFrame` and saved as a CSV file, _imu.csv_.
 
     #!/usr/bin/env python3
 
@@ -178,11 +178,16 @@ Add the following to your CMakeLists.txt. This makes sure the python script gets
       DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
     )
 
+Now you need to build the Node in the catkin workspace:
+
+    cd ~/catkin_ws
+    catkin_make
+
 ### 3.3 The Code Explained
 
     #!/usr/bin/env python3
 
-Every Python ROS node will have this declaration at the top. The first line makes sure your script is executed as a Python script.
+Every Python ROS Node will have this declaration at the top. The first line makes sure your script is executed as a Python script.
 
     import rospy
     from std_msgs.msg import String
@@ -191,7 +196,7 @@ Every Python ROS node will have this declaration at the top. The first line make
     from geometry_msgs.msg import Vector3
     from geometry_msgs.msg import Quaternion
 
-You must import `rospy` if you are writing a ROS node. The `sensor_msgs.msg import` is so that we can use the `sensor_msgs/Imu` message type. Other imports will be needed for other sensor values; they are not necessary in this code. 
+You must import `rospy` if you are writing a ROS Node. The `sensor_msgs.msg import` is so that we can use the `sensor_msgs/Imu` message type. Other imports will be needed for other sensor values; they are not necessary in this code. 
 
     import numpy as np
     import pandas as pd
@@ -231,21 +236,21 @@ It is the dictionary containing the lists that will temporarily save the sensor 
         imu_data['linear_acceleration/y'].append(data.linear_acceleration.y)
         imu_data['linear_acceleration/z'].append(data.linear_acceleration.z)
 
-`imu_callback(data)` saves the sensor values in the list mentioned above. It also calls `rospy.loginfo(str)`, which performs triple-duty: the messages get printed to the screen, it gets written to the node's log file, and it gets written to `rosout.rosout`. `rospy.loginfo(str)` is not necessary in saving the values; it is simply used to show the user that the script is working properly.
+`imu_callback(data)` saves the sensor values in the list mentioned above. It also calls `rospy.loginfo(str)`, which performs triple-duty: the messages get printed to the screen, it gets written to the Node's log file, and it gets written to `rosout.rosout`. `rospy.loginfo(str)` is not necessary in saving the values; it is simply used to show the user that the script is working properly.
 
     def imu_listener():
         rospy.init_node('imu_listener', anonymous=True)
         rospy.Subscriber('imu', Imu, imu_callback)
         rospy.spin()
 
-The node `imu_listener` is created and `imu_callback` is invoked. The `spin()` code simply sleeps until the `is_shutdown() flag` is `True`.
+The Node `imu_listener` is created and `imu_callback` is invoked. The `spin()` code simply sleeps until the `is_shutdown() flag` is `True`.
 
     if __name__ == '__main__':
         imu_listener()
         df = pd.DataFrame(imu_data)
         df.to_csv('~/imu.csv ', index=False)
 
-When the node is shut down, The dictionary that contains sensor values are converted into a `pandas.DataFrame` and saved as a CSV file, _imu.csv_ using the `to_csv()` method.
+When the Node is shut down, The dictionary that contains sensor values are converted into a `pandas.DataFrame` and saved as a CSV file, _imu.csv_ using the `to_csv()` method.
 
 ### 3.4 Result
 
@@ -253,7 +258,7 @@ First, run the Gazebo simulation and run the above script using the following co
 
     rosrun save_sensor_values save_imu_values.py
 
-When you shut down the node using **Ctrl-C** the sensor values will be saved in _imu.csv_ in your home directory.
+When you shut down the Node using **Ctrl-C** the sensor values will be saved in _imu.csv_ in your home directory.
 
 ![Screenshot from 2023-07-02 22-39-12](https://github.com/iicebearr/MiliTech/assets/89824265/fe89b5f1-8fff-4e42-b77e-59db711e410c)
 

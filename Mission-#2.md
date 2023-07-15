@@ -112,6 +112,7 @@ First, create a `scripts` directory to store the Python scripts:
 
 Here is the code, `save_imu_values.py` that I used to save the `header/stamp`, `angular_velocity`, and `linear_acceleration` in the `imu` topic. The IMU values are temporarily saved while the Node, `imu_listener` is alive. When the Node is shut down, the dictionary is converted into a `pandas.DataFrame` and saved as a CSV file, _imu.csv_.
 
+```python
     #!/usr/bin/env python3
 
     import rospy
@@ -167,6 +168,7 @@ Here is the code, `save_imu_values.py` that I used to save the `header/stamp`, `
         imu_listener()
         df = pd.DataFrame(imu_data)
         df.to_csv('~/imu.csv ', index=False)
+```
 
 In the 'scripts' directory, create `save_imu_values.py` using the above code and make it executable.
 
@@ -185,24 +187,31 @@ Now you need to build the Node in the catkin workspace:
 
 ### 3.3 The Code Explained
 
+```python
     #!/usr/bin/env python3
+```
 
 Every Python ROS Node will have this declaration at the top. The first line makes sure your script is executed as a Python script.
 
+```python
     import rospy
     from std_msgs.msg import String
     from std_msgs.msg import Header
     from sensor_msgs.msg import Imu
     from geometry_msgs.msg import Vector3
     from geometry_msgs.msg import Quaternion
+```
 
 You must import `rospy` if you are writing a ROS Node. The `sensor_msgs.msg import` is so that we can use the `sensor_msgs/Imu` message type. Other imports will be needed for other sensor values; they are not necessary in this code. 
 
+```python
     import numpy as np
     import pandas as pd
+```
 
 The `pandas import` is to use `pandas.DataFrame` and save the sensor values as a CSV file. The `numpy import` is not necessary in this code.
 
+```python
     imu_data = {
         'stamp/secs':[],
         'stamp/nsecs':[],
@@ -213,9 +222,12 @@ The `pandas import` is to use `pandas.DataFrame` and save the sensor values as a
         'linear_acceleration/y': [],
         'linear_acceleration/z': [],
     }
+```
+
 
 It is the dictionary containing the lists that will temporarily save the sensor values.
 
+```python
     def imu_callback(data):
         rospy.loginfo(f'\n \
             angular_velocity:\n \
@@ -235,20 +247,25 @@ It is the dictionary containing the lists that will temporarily save the sensor 
         imu_data['linear_acceleration/x'].append(data.linear_acceleration.x)
         imu_data['linear_acceleration/y'].append(data.linear_acceleration.y)
         imu_data['linear_acceleration/z'].append(data.linear_acceleration.z)
+```
 
 `imu_callback(data)` saves the sensor values in the list mentioned above. It also calls `rospy.loginfo(str)`, which performs triple-duty: the messages get printed to the screen, it gets written to the Node's log file, and it gets written to `rosout.rosout`. `rospy.loginfo(str)` is not necessary in saving the values; it is simply used to show the user that the script is working properly.
 
+```python
     def imu_listener():
         rospy.init_node('imu_listener', anonymous=True)
         rospy.Subscriber('imu', Imu, imu_callback)
         rospy.spin()
+```
 
 The Node `imu_listener` is created and `imu_callback` is invoked. The `spin()` code simply sleeps until the `is_shutdown() flag` is `True`.
 
+```python
     if __name__ == '__main__':
         imu_listener()
         df = pd.DataFrame(imu_data)
         df.to_csv('~/imu.csv ', index=False)
+```
 
 When the Node is shut down, The dictionary that contains sensor values are converted into a `pandas.DataFrame` and saved as a CSV file, _imu.csv_ using the `to_csv()` method.
 

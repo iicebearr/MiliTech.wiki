@@ -267,7 +267,7 @@ if __name__ == '__main__':
     df.to_csv('~/imu.csv ', index=False)
 ```
 
-When the Node is shut down, The dictionary that contains sensor values are converted into a `pandas.DataFrame` and saved as a CSV file, _imu.csv_ using the `to_csv()` method.
+When the Node is shut down, The dictionary that contains sensor values are converted into a `pandas.DataFrame` and saved as a CSV file, **imu.csv** using the `to_csv()` method.
 
 ### 3.4 Result
 

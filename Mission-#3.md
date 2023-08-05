@@ -1,6 +1,39 @@
 # Tasks
 * 
 
+To create a package `navigation`, run the following command:
+  
+    cd ~/catkin_ws/src
+    catkin_create_pkg navigation rospy std_msgs sensor_msgs geometry_msgs nav_msgs
+
+Now you need to build the packages in the catkin workspace:
+
+    cd ~/catkin_ws
+    catkin_make
+
+To add the workspace to your ROS environment you need to source the generated setup file: `~/catkin_ws/devel/setup.bash` by
+
+    source ~/catkin_ws/devel/setup.bash
+
+This can be done automatically by these commands:
+
+    echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
+    source ~/.bashrc
+
+### 3.2 The Code
+Background:
+* [Understanding ROS Nodes](https://wiki.ros.org/ROS/Tutorials/UnderstandingNodes)
+* [Writing a Simple Publisher and Subscriber (Python)](https://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber%28python%29)
+* [Examining the Simple Publisher and Subscriber](https://wiki.ros.org/ROS/Tutorials/ExaminingPublisherSubscriber)
+
+First, create a `scripts` directory to store the Python scripts:
+
+    roscd save_sensor_values
+    mkdir scripts
+    cd scripts
+
+Here is the code, `navigate_by_odom.py`
+
 ```python
 #!/usr/bin/env python3
 
@@ -123,3 +156,19 @@ if __name__ == '__main__':
     navigate(targets)
          
 ```
+
+In the 'scripts' directory, create `navigate_by_odom.py` using the above code and make it executable.
+
+     chmod +x navigate_by_odom.py
+
+Add the following to your CMakeLists.txt. This makes sure the python script gets installed properly, and uses the right python interpreter.
+
+    catkin_install_python(PROGRAMS
+    scripts/navigate_by_odom.py
+      DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+    )
+
+Now you need to build the Node in the catkin workspace:
+
+    cd ~/catkin_ws
+    catkin_make

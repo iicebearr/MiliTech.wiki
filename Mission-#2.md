@@ -98,6 +98,16 @@ Now you need to build the packages in the catkin workspace:
     cd ~/catkin_ws
     catkin_make
 
+To add the workspace to your ROS environment you need to source the generated setup file: `~/catkin_ws/devel/setup.bash`
+
+    source ~/catkin_ws/devel/setup.bash
+
+This can be done automatically by these commands:
+
+echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
+source ~/.bashrc
+
+
 ### 3.2 The Code
 Background:
 * [Understanding ROS Nodes](https://wiki.ros.org/ROS/Tutorials/UnderstandingNodes)

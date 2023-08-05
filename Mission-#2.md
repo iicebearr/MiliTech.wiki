@@ -104,8 +104,8 @@ To add the workspace to your ROS environment you need to source the generated se
 
 This can be done automatically by these commands:
 
-echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
-source ~/.bashrc
+    echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
+    source ~/.bashrc
 
 
 ### 3.2 The Code

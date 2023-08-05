@@ -109,6 +109,8 @@ def get_curr (data):
 
 
 def navigate(targets):
+    global curr_yaw, curr_pos
+
     min_dist = 0.05
 
     sub = rospy.Subscriber ('odom', Odometry, get_curr)

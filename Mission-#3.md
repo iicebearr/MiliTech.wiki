@@ -1,5 +1,5 @@
 # Tasks
-* 
+* Navigate Turtlebot3 through a set of points 
 
 To create a package `navigation`, run the following command:
   
@@ -44,20 +44,20 @@ from geometry_msgs.msg import Twist
 
 
 def euler_from_quaternion(x, y, z, w):
-        t0 = +2.0 * (w * x + y * z)
-        t1 = +1.0 - 2.0 * (x * x + y * y)
-        roll_x = math.atan2(t0, t1)
-     
-        t2 = +2.0 * (w * y - z * x)
-        t2 = +1.0 if t2 > +1.0 else t2
-        t2 = -1.0 if t2 < -1.0 else t2
-        pitch_y = math.asin(t2)
-     
-        t3 = +2.0 * (w * z + x * y)
-        t4 = +1.0 - 2.0 * (y * y + z * z)
-        yaw_z = math.atan2(t3, t4)
-     
-        return roll_x, pitch_y, yaw_z # in radians
+    t0 = +2.0*(w*x + y*z)
+    t1 = +1.0 - 2.0*(x*x + y*y)
+    roll_x = math.atan2(t0, t1)
+    
+    t2 = +2.0*(w*y - z*x)
+    t2 = +1.0 if t2 > +1.0 else t2
+    t2 = -1.0 if t2 < -1.0 else t2
+    pitch_y = math.asin(t2)
+    
+    t3 = +2.0 * (w*z + x*y)
+    t4 = +1.0 - 2.0 * (y*y + z*z)
+    yaw_z = math.atan2(t3, t4)
+    
+    return roll_x, pitch_y, yaw_z # in radians
 
 
 def change_coor(coor, coor_init, theta_init):
@@ -66,9 +66,6 @@ def change_coor(coor, coor_init, theta_init):
 
     x_init = coor_init[0]
     y_init = coor_init[1]
-
-    x_diff = x - x_init
-    y_diff = y - y_init
 
     x_t = math.cos(theta_init)*x - math.sin(theta_init)*y + x_init
     y_t = math.sin(theta_init)*x + math.cos(theta_init)*y + y_init
@@ -79,6 +76,8 @@ def change_coor(coor, coor_init, theta_init):
 
 
 def set_target_vel(target_pos):
+    global curr_yaw, curr_pos
+
     kp_ang = 0.3
 
     x_diff = target_pos[0] - curr_pos[0]
@@ -178,10 +177,9 @@ def navigate(targets):
 
 
 if __name__ == '__main__':
-    #targets = [[1.2,0],[1.5,-0.3],[1.5,-1]]
-    targets = [[1.5,0],[1.5,-1]]
+    targets = [[0.5,0],[0.5,-0.5],[0.0, -0.5]]
     navigate(targets)
-              
+         
 ```
 
 In the 'scripts' directory, create `navigate_by_odom.py` using the above code and make it executable.

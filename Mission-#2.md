@@ -187,7 +187,7 @@ In the 'scripts' directory, create `save_imu_values.py` using the above code and
 Add the following to your CMakeLists.txt. This makes sure the python script gets installed properly, and uses the right python interpreter.
 
     catkin_install_python(PROGRAMS
-**    scripts/save_imu_values.py**
+    **scripts/save_imu_values.py**
       DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
     )
 

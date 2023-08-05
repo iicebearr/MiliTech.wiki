@@ -28,7 +28,7 @@ Background:
 
 First, create a `scripts` directory to store the Python scripts:
 
-    roscd save_sensor_values
+    roscd navigation
     mkdir scripts
     cd scripts
 
@@ -37,17 +37,11 @@ Here is the code, `navigate_by_odom.py`
 ```python
 #!/usr/bin/env python3
 
+import math
 import rospy
-from std_msgs.msg import String
-from std_msgs.msg import Header
 from nav_msgs.msg import Odometry
 from geometry_msgs.msg import Twist
-from geometry_msgs.msg import Vector3
-from geometry_msgs.msg import Quaternion
 
-import numpy as np
-import pandas as pd
-import math
 
 def euler_from_quaternion(x, y, z, w):
         t0 = +2.0 * (w * x + y * z)
@@ -66,15 +60,37 @@ def euler_from_quaternion(x, y, z, w):
         return roll_x, pitch_y, yaw_z # in radians
 
 
+def change_coor(coor, coor_init, theta_init):
+    x = coor[0]
+    y = coor[1]
+
+    x_init = coor_init[0]
+    y_init = coor_init[1]
+
+    x_diff = x - x_init
+    y_diff = y - y_init
+
+    x_t = math.cos(theta_init)*x - math.sin(theta_init)*y + x_init
+    y_t = math.sin(theta_init)*x + math.cos(theta_init)*y + y_init
+
+    coor_t = [x_t, y_t]
+
+    return coor_t
+
+
 def set_target_vel(target_pos):
-    kp_lin = 0.1
-    kp_ang = 0.5
+    kp_ang = 0.3
 
     x_diff = target_pos[0] - curr_pos[0]
     y_diff = target_pos[1] - curr_pos[1]
 
     target_yaw = math.atan2(y_diff, x_diff)
-    control_linear_vel = 0.1 # kp_lin * math.dist(curr_pos, target_pos)
+
+    if abs(target_yaw - curr_yaw) > 0.1:
+        control_linear_vel = 0.0
+    else:
+        control_linear_vel = 0.1
+
     control_angular_vel = kp_ang * (target_yaw - curr_yaw)
 
     return control_linear_vel, control_angular_vel
@@ -91,19 +107,26 @@ def get_curr (data):
 
     curr_pos = [data.pose.pose.position.x, data.pose.pose.position.y]
 
+
 def navigate(targets):
-    min_dist = 0.01
+    min_dist = 0.05
 
     sub = rospy.Subscriber ('odom', Odometry, get_curr)
     pub = rospy.Publisher('cmd_vel', Twist, queue_size=10)
     rospy.init_node('vel_publisher', anonymous=True)
     rate = rospy.Rate(10) # 10hz
 
-    num_target = len(targets)
+    coor_init = curr_pos
+    theta_init = curr_yaw
+    for j in range(len(targets)):
+        targets[j] = change_coor(targets[j], coor_init, theta_init)
+
     i = 0
+    num_target = len(targets)
     target_pos = targets[i]
 
     while not rospy.is_shutdown():
+
         control_linear_vel, control_angular_vel = set_target_vel(target_pos)
         
         twist = Twist()
@@ -151,10 +174,12 @@ def navigate(targets):
         rate.sleep()    
 
 
+
 if __name__ == '__main__':
-    targets = [[1,1], [2,3]]
+    #targets = [[1.2,0],[1.5,-0.3],[1.5,-1]]
+    targets = [[1.5,0],[1.5,-1]]
     navigate(targets)
-         
+              
 ```
 
 In the 'scripts' directory, create `navigate_by_odom.py` using the above code and make it executable.

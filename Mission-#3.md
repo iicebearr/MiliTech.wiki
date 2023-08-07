@@ -1,5 +1,86 @@
 # Tasks
-* Navigate Turtlebot3 through a set of points 
+* Save the encoder values of each wheel as a CSV file.
+* Navigate Turtlebot3 through a set of points by odometry.
+
+## 1. Save Sensor Values into a CSV File
+
+### 1.1 Package
+
+I used the package `save_sensor_values` that I created during [Mission #2](https://github.com/iicebearr/MiliTech/wiki/Mission-%232).
+
+### 1.2 The Code
+
+Here is the code, `save_encoder_values.py` that I used to save the `header/stamp`, and `position` in the `joint_states` topic. The encoder values are temporarily saved while the Node, `encoder_listener` is alive. When the Node is shut down, the dictionary is converted into a `pandas.DataFrame` and saved as a CSV file, **encoder.csv** in your home directory.
+
+```python
+#!/usr/bin/env python3
+
+import rospy
+from sensor_msgs.msg import JointState
+
+import pandas as pd
+
+
+encoder_data = {
+    'stamp/secs':[],
+    'stamp/nsecs':[],
+    'wheel_right_joint': [],
+    'wheel_left_joint': []
+}
+
+
+def encoder_callback(data):
+    rospy.loginfo(f'\n \
+        wheel_right_joint: {data.position[0]}\n \
+        wheel_left_joint:  {data.position[1]}')
+    
+    encoder_data['stamp/secs'].append(data.header.stamp.secs)
+    encoder_data['stamp/nsecs'].append(data.header.stamp.nsecs)
+    encoder_data['wheel_right_joint'].append(data.position[0])
+    encoder_data['wheel_left_joint'].append(data.position[1])
+
+
+def encoder_listener():
+    rospy.init_node('encoder_listener', anonymous=True)
+    rospy.Subscriber('joint_states', JointState, encoder_callback)
+    rospy.spin()
+
+
+if __name__ == '__main__':
+    encoder_listener()
+    df = pd.DataFrame(encoder_data)
+    df.to_csv('~/encoder.csv ', index=False)    
+```
+
+In the 'scripts' directory, create `save_imu_values.py` using the above code and make it executable.
+
+     chmod +x save_imu_values.py
+
+Add the following to your CMakeLists.txt. This makes sure the python script gets installed properly, and uses the right python interpreter.
+
+    catkin_install_python(PROGRAMS
+    scripts/save_imu_values.py
+    scripts/save_encoder_values.py
+      DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+    )
+
+Now you need to build the Node in the catkin workspace:
+
+    cd ~/catkin_ws
+    catkin_make
+
+### 1.3 Result
+
+First, run the Gazebo simulation and run the above script using the following command:
+
+    rosrun save_sensor_values save_encoder_values.py
+
+When you shut down the Node using **Ctrl-C** the sensor values will be saved in **encoder.csv** in your home directory.
+
+
+## 2. Navigate Turtlebot3
+
+### 2.1 Create and Build a New Package
 
 To create a package `navigation`, run the following command:
   
@@ -20,7 +101,8 @@ This can be done automatically by these commands:
     echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
     source ~/.bashrc
 
-### 3.2 The Code
+
+### 2.2 The Code
 Background:
 * [Understanding ROS Nodes](https://wiki.ros.org/ROS/Tutorials/UnderstandingNodes)
 * [Writing a Simple Publisher and Subscriber (Python)](https://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber%28python%29)
@@ -197,3 +279,10 @@ Now you need to build the Node in the catkin workspace:
 
     cd ~/catkin_ws
     catkin_make
+
+### 2.3 Result
+First, set the variable `targets` to the list of (x,y) coordinates you wish Turtlebot3 would navigate through. For example, in the above script,     `targets = [[0.5,0],[0.5,-0.5],[0.0, -0.5]]`. Turtlebot3 will navigate through points (0.5, 0), (0.5, -0.5), (0.0, -0.5) in order.
+
+Then, run the Gazebo simulation and run the above script using the following command:
+
+    rosrun save_sensor_values save_encoder_values.py

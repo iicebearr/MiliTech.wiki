@@ -52,9 +52,9 @@ if __name__ == '__main__':
     df.to_csv('~/encoder.csv ', index=False)    
 ```
 
-In the 'scripts' directory, create `save_imu_values.py` using the above code and make it executable.
+In the 'scripts' directory, create `save_encoder_values.py` using the above code and make it executable.
 
-     chmod +x save_imu_values.py
+     chmod +x save_encoder_values.py
 
 Add the following to your CMakeLists.txt. This makes sure the python script gets installed properly, and uses the right python interpreter.
 

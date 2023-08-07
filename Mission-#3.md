@@ -281,7 +281,7 @@ Now you need to build the Node in the catkin workspace:
     catkin_make
 
 ### 2.3 Result
-First, set the variable `targets` to the list of (x,y) coordinates you wish Turtlebot3 would navigate through. For example, in the above script,     `targets = [[0.5,0],[0.5,-0.5],[0.0, -0.5]]`. Turtlebot3 will navigate through points (0.5, 0), (0.5, -0.5), (0.0, -0.5) in order.
+First, set the variable `targets` to the list of (x,y) coordinates (in the frame of the turtlebot) you wish Turtlebot3 would navigate through. For example, in the above script,     `targets = [[0.5,0],[0.5,-0.5],[0.0, -0.5]]`. Turtlebot3 will navigate through points (0.5, 0), (0.5, -0.5), (0.0, -0.5) in order.
 
 Then, run the Gazebo simulation and run the above script using the following command:
 

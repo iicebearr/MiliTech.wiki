@@ -77,6 +77,7 @@ First, run the Gazebo simulation and run the above script using the following co
 
 When you shut down the Node using **Ctrl-C** the sensor values will be saved in **encoder.csv** in your home directory.
 
+![image](https://github.com/iicebearr/MiliTech/assets/89824265/241917dc-2a9e-4ccd-9022-b0d0cf361a6b)
 
 ## 2. Navigate Turtlebot3
 

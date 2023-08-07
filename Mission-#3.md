@@ -286,3 +286,11 @@ First, set the variable `targets` to the list of (x,y) coordinates you wish Turt
 Then, run the Gazebo simulation and run the above script using the following command:
 
     rosrun save_sensor_values save_encoder_values.py
+
+![Screenshot from 2023-08-08 09-38-59](https://github.com/iicebearr/MiliTech/assets/89824265/cba92dcf-7e09-4779-b5a6-656c9b37971a)
+![Screenshot from 2023-08-08 09-39-20](https://github.com/iicebearr/MiliTech/assets/89824265/2d28962a-bdcf-4ded-9415-1dd7246cd237)
+![Screenshot from 2023-08-08 09-39-38](https://github.com/iicebearr/MiliTech/assets/89824265/53fafbf4-cf4b-41c1-b3f7-ee842601bb6c)
+
+
+
+

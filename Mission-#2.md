@@ -120,7 +120,7 @@ First, create a `scripts` directory to store the Python scripts:
     mkdir scripts
     cd scripts
 
-Here is the code, `save_imu_values.py` that I used to save the `header/stamp`, `angular_velocity`, and `linear_acceleration` in the `imu` topic. The IMU values are temporarily saved while the Node, `imu_listener` is alive. When the Node is shut down, the dictionary is converted into a `pandas.DataFrame` and saved as a CSV file, _imu.csv_.
+Here is the code, `save_imu_values.py` that I used to save the `header/stamp`, `angular_velocity`, and `linear_acceleration` in the `imu` topic. The IMU values are temporarily saved while the Node, `imu_listener` is alive. When the Node is shut down, the dictionary is converted into a `pandas.DataFrame` and saved as a CSV file, **imu.csv** in your home directory.
 
 ```python
 #!/usr/bin/env python3
@@ -286,7 +286,7 @@ First, run the Gazebo simulation and run the above script using the following co
 
     rosrun save_sensor_values save_imu_values.py
 
-When you shut down the Node using **Ctrl-C** the sensor values will be saved in _imu.csv_ in your home directory.
+When you shut down the Node using **Ctrl-C** the sensor values will be saved in **imu.csv** in your home directory.
 
 ![Screenshot from 2023-07-02 22-39-12](https://github.com/iicebearr/MiliTech/assets/89824265/fe89b5f1-8fff-4e42-b77e-59db711e410c)
 

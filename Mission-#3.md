@@ -6,7 +6,7 @@
 
 ### 1.1 Package
 
-I used the package `save_sensor_values` that I created during [Mission #2](https://github.com/iicebearr/MiliTech/wiki/Mission-%232). TO create the package please refer to [this portion](https://github.com/iicebearr/MiliTech/wiki/Mission-%232#3-save-sensor-values-into-a-csv-file).
+I used the package `save_sensor_values` that I created during [Mission #2](https://github.com/iicebearr/MiliTech/wiki/Mission-%232). To create the package please refer to [this portion](https://github.com/iicebearr/MiliTech/wiki/Mission-%232#3-save-sensor-values-into-a-csv-file).
 
 ### 1.2 The Code
 

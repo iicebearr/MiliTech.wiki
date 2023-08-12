@@ -1,8 +1,8 @@
 ```python
 import numpy as np
 def apply_gaussian_noise(sensor_value, mean=0, std_dev=0.1):
-noise = np.random.normal(mean, std_dev)
-return sensor_value + noise
+    noise = np.random.normal(mean, std_dev)
+    return sensor_value + noise
 ```
 
 ```python

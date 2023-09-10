@@ -143,7 +143,7 @@ def euler_from_quaternion(x, y, z, w):
     return roll_x, pitch_y, yaw_z # in radians
 
 
-def change_coor(coor, coor_init, theta_init):
+def transform_coor(coor, coor_init, theta_init):
     x = coor[0]
     y = coor[1]
 
@@ -153,29 +153,67 @@ def change_coor(coor, coor_init, theta_init):
     x_t = math.cos(theta_init)*x - math.sin(theta_init)*y + x_init
     y_t = math.sin(theta_init)*x + math.cos(theta_init)*y + y_init
 
-    coor_t = [x_t, y_t]
+    coor_transformed = (x_t, y_t)
 
-    return coor_t
+    return coor_transformed
 
 
-def set_target_vel(target_pos):
+def transform_coors(coors):
+    global curr_yaw, curr_pos
+
+    coor_init = curr_pos
+    theta_init = curr_yaw
+    
+    coors_transformed = []
+
+    for j in range(len(coors)):
+        coors_transformed.append(transform_coor(coors[j], coor_init, theta_init))
+
+    return coors_transformed 
+
+
+def constrain(input, low, high):
+    if input < low:
+      output = low
+    elif input > high:
+      output = high
+    else:
+      output = input
+
+    return output
+
+
+def set_target_vel(curr_target):
     global curr_yaw, curr_pos
 
     kp_ang = 0.3
+    max_ang_diff = 0.1
 
-    x_diff = target_pos[0] - curr_pos[0]
-    y_diff = target_pos[1] - curr_pos[1]
+    lin_vel_normal = 0.15
+    lin_vel_close = 0.1
+    close_dist = 0.3
+
+    lin_vel_max = 0.22
+    ang_vel_max = 2.84
+
+    x_diff = curr_target[0] - curr_pos[0]
+    y_diff = curr_target[1] - curr_pos[1]
 
     target_yaw = math.atan2(y_diff, x_diff)
+    yaw_diff = target_yaw - curr_yaw
 
-    if abs(target_yaw - curr_yaw) > 0.1:
-        control_linear_vel = 0.0
+    target_dist = math.dist(curr_pos, curr_target)
+
+    if abs(yaw_diff) > max_ang_diff:
+        lin_vel = 0.0
+    elif target_dist < close_dist:
+        lin_vel = lin_vel_close
     else:
-        control_linear_vel = 0.1
+        lin_vel = constrain(lin_vel_normal, -lin_vel_max, lin_vel_max)
 
-    control_angular_vel = kp_ang * (target_yaw - curr_yaw)
+    ang_vel = constrain(kp_ang*(yaw_diff), -ang_vel_max, ang_vel_max)
 
-    return control_linear_vel, control_angular_vel
+    return lin_vel, ang_vel
 
 
 def get_curr (data):
@@ -199,70 +237,62 @@ def navigate(targets):
     pub = rospy.Publisher('cmd_vel', Twist, queue_size=10)
     rospy.init_node('vel_publisher', anonymous=True)
     rate = rospy.Rate(10) # 10hz
+    twist = Twist()
 
-    coor_init = curr_pos
-    theta_init = curr_yaw
-    for j in range(len(targets)):
-        targets[j] = change_coor(targets[j], coor_init, theta_init)
+    targets_transformed = transform_coors(targets)
 
-    i = 0
-    num_target = len(targets)
-    target_pos = targets[i]
+    num_targets = len(targets)
 
-    while not rospy.is_shutdown():
+    for i in range(num_targets):
+        curr_target = targets[i]
+        curr_target_transformed = targets_transformed[i]
 
-        control_linear_vel, control_angular_vel = set_target_vel(target_pos)
-        
-        twist = Twist()
-        twist.linear.x = control_linear_vel
-        twist.linear.y = 0.0
-        twist.linear.z = 0.0
-        twist.angular.x = 0.0
-        twist.angular.y = 0.0
-        twist.angular.z = control_angular_vel
-
-        pub.publish(twist)
-
-        rospy.loginfo(f'\n \
-            Going towards [{target_pos[0]},{target_pos[1]}] (point {i+1}/{num_target}) with speed:\n \
-            \n \
-            linear:\n \
-                x: {twist.linear.x}\n \
-                y: {twist.linear.y}\n \
-                z: {twist.linear.z}\n \
-            angular:\n \
-                x: {twist.angular.x}\n \
-                y: {twist.angular.y}\n \
-                z: {twist.angular.z}\n')
+        while not rospy.is_shutdown():
+            lin_vel, ang_vel = set_target_vel(curr_target_transformed)
             
-        target_dist = math.dist(curr_pos, target_pos)
+            twist.linear.x = lin_vel
+            twist.linear.y = 0.0
+            twist.linear.z = 0.0
+            twist.angular.x = 0.0
+            twist.angular.y = 0.0
+            twist.angular.z = ang_vel
 
-        if target_dist < min_dist:
-            i += 1
+            pub.publish(twist)
 
-            if i == num_target:
-                twist.linear.x = 0.0
-                twist.linear.y = 0.0
-                twist.linear.z = 0.0
-                twist.angular.x = 0.0
-                twist.angular.y = 0.0
-                twist.angular.z = 0.0
+            rospy.loginfo(f'\n \
+                Going towards ({curr_target[0]},{curr_target[1]}) [point {i + 1}/{num_targets}] with speed:\n \
+                \n \
+                linear:\n \
+                    x: {twist.linear.x}\n \
+                    y: {twist.linear.y}\n \
+                    z: {twist.linear.z}\n \
+                angular:\n \
+                    x: {twist.angular.x}\n \
+                    y: {twist.angular.y}\n \
+                    z: {twist.angular.z}\n')
+                
+            target_dist = math.dist(curr_pos, curr_target_transformed)
 
-                pub.publish(twist)
-
+            if target_dist < min_dist:
                 break
 
-            else:
-                target_pos = targets[i]
-        
-        rate.sleep()    
+            rate.sleep()    
+    
+    twist.linear.x = 0.0
+    twist.linear.y = 0.0
+    twist.linear.z = 0.0
+    twist.angular.x = 0.0
+    twist.angular.y = 0.0
+    twist.angular.z = 0.0
 
+    pub.publish(twist)
+    
+    rospy.loginfo("Navigation Complete!\n")
 
 
 if __name__ == '__main__':
-    targets = [[0.5,0],[0.5,-0.5],[0.0, -0.5]]
-    navigate(targets)
-         
+    targets = [(1,-1),(3,1),(4,0)]
+    navigate(targets)         
 ```
 
 In the 'scripts' directory, create `navigate_by_odom.py` using the above code and make it executable.
@@ -282,7 +312,7 @@ Now you need to build the Node in the catkin workspace:
     catkin_make
 
 ### 2.3 Result
-First, set the variable `targets` to the list of (x,y) coordinates (in the frame of the turtlebot) you wish Turtlebot3 would navigate through. For example, in the above script,     `targets = [[0.5,0],[0.5,-0.5],[0.0, -0.5]]`. Turtlebot3 will navigate through points (0.5, 0), (0.5, -0.5), (0.0, -0.5) in order.
+First, set the variable `targets` to the list of (x,y) coordinates (in the frame of the turtlebot) you wish Turtlebot3 would navigate through. For example, in the above script,     `targets = [(1,-1),(3,1),(4,0)]`. Turtlebot3 will navigate through points (1,-1), (3,1), (4,0) in order.
 
 Then, run the Gazebo simulation and run the above script using the following command:
 
